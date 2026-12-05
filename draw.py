@@ -111,16 +111,16 @@ def chip(x_right, y, label, color):
 # ---------------------------------------------------------------- stories
 PAGE = [
     dict(n=1, scene="mall", kick="UKRAINE · DAY OF MOURNING", ribbon="14 KILLED",
-         head="Kyiv mourns as mall strike toll is revised to 14",
-         body="Prosecutors on Friday revised the toll from the 3 December strike on Kyiv's Oazis mall: 14 killed, five of them at the mall itself, and 88 injured. The city marked a day of mourning as the new count was confirmed.",
-         why="WHY IT MATTERS: the revision nearly triples the first count — the mall hit is now the capital's deadliest single strike of the winter.",
-         srcs="PROSECUTOR · KYIV POST", chip="OFFICIAL", chipcol=GREEN),
+         head="Kyiv mourns 14 killed; 5 died at the Oazis mall",
+         body="Prosecutors on Friday revised the toll from the 3 December strike on Kyiv's Oazis mall: 14 killed in total, five of them at the mall itself, and 88 injured. The city marked a day of mourning as the new count was confirmed.",
+         why="WHY IT MATTERS: the toll counts the dead across the city, not just the mall — five of the 14 died at Oazis, and 88 were injured.",
+         srcs="PROSECUTOR · KMVA · AP", chip="OFFICIAL", chipcol=GREEN),
     dict(n=2, scene="parliament", kick="INDIA · RESERVE BANK", ribbon="REPO 6.00%",
          head="RBI stuns markets with a shock hike to 6.00%",
          body="The Reserve Bank lifted the repo rate from 5.50% to 6.00% in a 5–1 MPC vote, defying calls for easing — and raised its FY27 growth forecast to 7.5% even as it tightened policy.",
          why="WHY IT MATTERS: a central bank that hikes while upgrading growth is telling markets inflation, not demand, is the danger now.",
          srcs="RBI · MPC", chip="OFFICIAL", chipcol=GREEN),
-    dict(n=3, scene="payrolls", kick="UNITED STATES · JOBS", ribbon="−6,000 JOBS",
+    dict(n=3, scene="payrolls", kick="UNITED STATES · JOBS", ribbon="-6,000 JOBS",
          head="Payrolls shock: US sheds 6,000 jobs in November",
          body="Employers cut 6,000 jobs in November against a consensus forecast of a 90,000 gain, the Bureau of Labor Statistics reported on Friday, while the unemployment rate held at 4.0%.",
          why="WHY IT MATTERS: a miss this wide — 96,000 jobs — forces the Fed and markets to reprice the whole rate path into 2027.",
@@ -131,33 +131,33 @@ PAGE = [
          srcs="IRGC · CENTCOM", chip="CLAIM", chipcol=PURPLE),
     dict(n=5, scene="train", kick="PYONGYANG · NORTH KOREA", ribbon="HOME AT DAWN",
          head="Kim Jong Un home by armoured train at dawn",
-         deck="The train crossed back before sunrise, ending the Beijing visit.",
+         deck="The train crossed back before sunrise, ending his first state visit to China.",
          srcs="KCNA · REUTERS", chip="CONFIRMED", chipcol=BLUE),
     dict(n=6, scene="hearing", kick="MANILA · SENATE", ribbon="DAY 49",
          head="Sara Duterte testifies over ₱817.87m fund use",
-         deck="On Day 49 she faced senators over the alleged ₱817.87 million in confidential funds.",
+         deck="On Day 49 she faced senators over the alleged unexplained wealth of ₱817.87 million.",
          srcs="SENATE · INQUIRER", chip="CONFIRMED", chipcol=BLUE),
     dict(n=7, scene="intercept", kick="RIYADH · SAUDI ARABIA", ribbon="INTERCEPTED",
          head="Saudi defences down Houthi cruise missile",
          deck="The missile was destroyed on its approach to Riyadh; no casualties were reported.",
          srcs="SAUDI MOD · SPA", chip="OFFICIAL", chipcol=GREEN),
     dict(n=8, scene="strike", kick="ROME · ITALY", ribbon="24H STRIKE",
-         head="Italy shuts down for a 24-hour general strike",
-         deck="Trains, schools and public services stopped nationwide in the day-long walkout.",
+         head="Italy disrupted by a 24-hour general strike",
+         deck="Rail, tram and school services disrupted nationwide; guaranteed services still ran.",
          srcs="CGIL · ANSA", chip="CONFIRMED", chipcol=BLUE),
     dict(n=9, scene="heat", kick="SYDNEY · AUSTRALIA", ribbon="41.7°C",
          head="Sydney swelters through a 41.7°C heatwave day",
          deck="The mercury peaked at 41.7°C as the heatwave gripped the harbour city.",
          srcs="BOM · ABC", chip="OFFICIAL", chipcol=GREEN),
-    dict(n=10, scene="openai", kick="SAN FRANCISCO · AI", ribbon="−20% GAP",
+    dict(n=10, scene="openai", kick="SAN FRANCISCO · AI", ribbon="-20% GAP",
          head="OpenAI revenue runs ~20% below its own outlook",
-         deck="Revenue is tracking ~20% under internal projections, the WSJ reports; AI stocks slid.",
-         srcs="WSJ", chip="CONFIRMED", chipcol=BLUE),
-    dict(n=11, scene="kospi", kick="SEOUL · MARKETS", ribbon="+21% → −5%",
-         head="Kospi rockets 21%, then closes down 5.01%",
-         deck="A wild session: the index peaked +21% intraday before plunging to a −5.01% close.",
+         deck="Revenue ~20% under internal projections, WSJ and Reuters report; AI stocks slid.",
+         srcs="WSJ · REUTERS", chip="CONFIRMED", chipcol=BLUE),
+    dict(n=11, scene="kospi", kick="SEOUL · MARKETS", ribbon="-5.01% CLOSE",
+         head="Kospi peaks +2.98%, then closes -5.01%",
+         deck="Intraday peak 5,682.55 (+2.98%); close 5,241.55 (-5.01%), 7.8% below the peak.",
          srcs="KRX · YONHAP", chip="CONFIRMED", chipcol=BLUE),
-    dict(n=12, scene="gavel", kick="WASHINGTON · COURTS", ribbon="6 MONTHS",
+    dict(n=12, scene="gavel", kick="GREENBELT, MD · COURTS", ribbon="6 MONTHS",
          head="Bolton sentenced: 6 months, $2.25m penalty",
          deck="The ex-security adviser drew 6 months plus $2.25 million in penalties.",
          srcs="COURT · AP", chip="OFFICIAL", chipcol=GREEN),
@@ -172,38 +172,38 @@ BRIEFS = [
     (14, "RETAIL · AU", "Woolworths discounts illusory on 266 products", "FED. COURT"),
     (15, "UGANDA", "Chameleone bids farewell on stage in Kampala", "DAILY MONITOR"),
     (16, "MERCOSUR", "Mercosur summit: Argentina takes the presidency", "MERCOSUR"),
-    (17, "S. KOREA", "Yoon's sentence cut on appeal, 30 → 23 years", "YONHAP"),
+    (17, "S. KOREA", "Yoon's sentence cut on appeal, 30 to 23 years", "YONHAP"),
     (18, "AUSTRALIA", "Monash IVF discloses a hack of its systems", "MONASH IVF"),
     (19, "ICC · HAGUE", "Duterte trial Day 5: Alston testifies at ICC", "ICC"),
     (20, "SPACE", "Falcon 9 lifts the CHORUS mission at 12:55 UTC", "SPACEX"),
-    (21, "EUROPE", "Shadow-fleet sanctions reach ~670 ships (1 Dec)", "EU COUNCIL"),
+    (21, "EUROPE", "Paris: ~40 nations step up shadow-fleet boardings", "EU COUNCIL"),
     (22, "S. KOREA", "South Korea fines 15 airlines", "YONHAP"),
     (23, "GAMBIA", "Gambia votes tomorrow; 1,146,474 voters on roll", "IEC GAMBIA"),
     (24, "WORLD", "Hanukkah begins with the first candle tonight", "AP"),
     (25, "U-17 FOOTBALL", "Japan edge Colombia 2–1 in U-17 clash", "FIFA"),
-    (26, "CENTCOM", "CENTCOM: 163 vessels turned back by blockade", "CENTCOM"),
+    (26, "GULF", "US: 2nd IRGC mine drone destroyed, action 3 Dec", "CENTCOM"),
 ]
 
 NUMS = [("14", "1", "killed in Kyiv — toll revised 4 Dec"),
         ("6.00%", "2", "India repo rate after the RBI hike"),
-        ("−6,000", "3", "US payrolls vs +90,000 forecast"),
+        ("-6,000", "3", "US payrolls vs +90,000 forecast"),
         ("41.7°C", "9", "Sydney heatwave peak"),
         ("~20%", "10", "OpenAI revenue below its outlook"),
         ("5½–3½", "13", "Sindarov's lead in the title match")]
 
 UTC_ITEMS = ["02:16 SARA SWORN", "04:30 RBI HIKE", "07:45 RIYADH MISSILE",
-             "10:57 HORMUZ CLAIM", "12:55 FALCON 9 CHORUS", "13:30 PAYROLLS −6K",
-             "14:00 CHESS GAME 9", "14:30 BOLTON SENTENCED"]
+             "10:57 HORMUZ CLAIM", "12:55 FALCON 9 CHORUS", "13:30 PAYROLLS -6K",
+             "14:00 CHESS GAME 9 START", "14:30 BOLTON HEARING"]
 
 DATECHECK_ITEMS = ("ECB weather study 3 Dec · England flu figures 3 Dec · UN Nyala condemnation 3 Dec · "
                    "González lands 3 Dec · Boko Haram attack 2 Dec · UNDP report 1 Dec · Buffett dies 1 Dec")
 
 # pins: story -> (lon, lat, dx_px, dy_px editorial offsets for crowded spots)
 PINS = {1: (30.5, 50.4, 0, 0), 2: (72.9, 19.1, 0, 0), 3: (-77.0, 38.9, -5, -4),
-        4: (56.3, 26.6, 6, 4), 5: (125.8, 39.0, -7, -6), 6: (121.0, 14.6, 0, 0),
-        7: (46.7, 24.6, -5, -3), 8: (12.5, 41.9, 0, 0), 9: (151.2, -33.9, 0, 0),
+        4: (56.3, 26.6, 0, 12), 5: (125.8, 39.0, -7, -6), 6: (121.0, 14.6, 0, 0),
+        7: (46.7, 24.6, -4, -6), 8: (12.5, 41.9, 0, 0), 9: (151.2, -33.9, 0, -8),
         10: (-122.4, 37.8, 0, 0), 11: (127.0, 37.6, 7, 6), 12: (-77.0, 38.9, 8, 7),
-        13: (69.2, 41.3, 0, 0)}
+        13: (6.1, 46.2, -10, -6)}
 
 # ---------------------------------------------------------------- scenes
 def _box(x, y, w, h):
@@ -282,7 +282,7 @@ def sc_parliament(x, y, w, h):
     dr.line([X(.60), Y(.58), X(.86), Y(.30)], fill=DARKRED, width=3)
     dr.polygon([(X(.86), Y(.30)), (X(.815), Y(.315)), (X(.85), Y(.36))], fill=DARKRED)
     f = F(F_SANS_B, max(7, int(h * .085)))
-    dr.text((X(.585), Y(.845)), "5.50 → 6.00", font=f, fill=DARKRED)
+    dr.text((X(.585), Y(.845)), "5.50 -> 6.00", font=f, fill=DARKRED)
     dr.line([X(.70), Y(.04), X(.70), Y(.24)], fill=INK2, width=2)
     dr.rectangle([X(.70), Y(.05), X(.94), Y(.105)], fill=(233, 126, 54))
     dr.rectangle([X(.70), Y(.105), X(.94), Y(.16)], fill=(250, 248, 244))
@@ -317,7 +317,7 @@ def sc_payrolls(x, y, w, h):
         dr.rectangle([X(bx), Y(axis - bh), X(bx + .085), Y(axis)], fill=(70, 110, 165))
     bx = .15 + 5 * .135  # November: below the line
     dr.rectangle([X(bx), Y(axis), X(bx + .085), Y(axis + .20)], fill=RED)
-    dr.text((X(bx - .01), Y(axis + .235)), "−6K", font=f, fill=DARKRED)
+    dr.text((X(bx - .01), Y(axis + .235)), "-6K", font=f, fill=DARKRED)
     for i, lab in enumerate(("JUL", "AUG", "SEP", "OCT", "NOV")):
         dr.text((X(.15 + i * .135 + .004), Y(.90)), lab, font=F(F_SANS, max(6, int(h * .065))),
                 fill=GREY)
@@ -511,12 +511,12 @@ def sc_openai(x, y, w, h):
     dr.line([X(.845), Y(.225), X(.845), Y(.60)], fill=RED, width=3)
     dr.polygon([(X(.845), Y(.60)), (X(.83), Y(.565)), (X(.86), Y(.565))], fill=RED)
     dr.polygon([(X(.845), Y(.225)), (X(.83), Y(.26)), (X(.86), Y(.26))], fill=RED)
-    dr.text((X(.665), Y(.36)), "−20%", font=F(F_SANS_B, max(8, int(h * .11))), fill=(255, 140, 120))
+    dr.text((X(.665), Y(.36)), "-20%", font=F(F_SANS_B, max(8, int(h * .11))), fill=(255, 140, 120))
     dr.line([X(.08), Y(.88), X(.95), Y(.88)], fill=(120, 134, 160), width=2)
 
 def sc_kospi(x, y, w, h):
-    """Kospi — a line that rockets to a +21% peak, then plunges
-    through its start to a −5.01% close."""
+    """Kospi — a line that climbs to a +2.98% intraday peak, then
+    plunges through its start to a -5.01% close."""
     X, Y = _box(x, y, w, h)
     dr.rectangle([x, y, x + w, y + h], fill=(246, 247, 249))
     base = .66
@@ -529,8 +529,8 @@ def sc_kospi(x, y, w, h):
     dr.line(down, fill=RED, width=3)
     dr.polygon([(X(.90), Y(.78)), (X(.855), Y(.745)), (X(.885), Y(.715))], fill=RED)
     f = F(F_SANS_B, max(7, int(h * .085)))
-    dr.text((X(.26), Y(.035)), "+21%", font=f, fill=(52, 130, 76))
-    dr.text((X(.735), Y(.845)), "−5.01%", font=f, fill=DARKRED)
+    dr.text((X(.26), Y(.035)), "+2.98%", font=f, fill=(52, 130, 76))
+    dr.text((X(.735), Y(.845)), "-5.01%", font=f, fill=DARKRED)
     dr.ellipse([X(.425), Y(.115), X(.455), Y(.165)], fill=(52, 130, 76), outline=WHITE)
 
 def sc_gavel(x, y, w, h):
@@ -692,7 +692,7 @@ tracked_r(RIGHT, 10, "26 SOURCED STORIES · 13 DRAWN SCENES · 13 IN BRIEF · AL
 title = "FRIDAY 4 DECEMBER 2026"
 tsz = fit_size(title, F_SERIF_BLACK, 50, CW)
 dr.text((MX - 2, 25), title, font=F(F_SERIF_BLACK, tsz), fill=WHITE)
-sub = "Kyiv mourns 14 mall dead · RBI shocks with a hike to 6.00% · US payrolls miss by 96,000 · Sindarov stretches his chess lead"
+sub = "Kyiv mourns 14 killed - 5 at the Oazis mall, 88 injured · RBI shocks with a hike to 6.00% · US payrolls miss by 96,000 · Sindarov stretches his chess lead"
 f_sub = F(F_SANS, 12.5)
 while tw(sub, f_sub) > CW and f_sub.size > 9:
     f_sub = F(F_SANS, f_sub.size - 1)
@@ -700,7 +700,7 @@ dr.text((MX, 83), sub, font=f_sub, fill=(240, 196, 186))
 
 # ---- red headline ticker
 dr.rectangle([0, 102, W, 126], fill=RED)
-ticker = "KYIV DAY OF MOURNING — TOLL REVISED TO 14  •  IRGC CLAIMS HORMUZ MINES — CENTCOM: LANES CLEAR  •  KOSPI +21% THEN −5.01%  •  BOLTON SENTENCED: 6 MONTHS"
+ticker = "KYIV DAY OF MOURNING - TOLL REVISED TO 14  |  IRGC CLAIMS HORMUZ MINES - CENTCOM: LANES CLEAR  |  KOSPI PEAK +2.98% THEN CLOSE -5.01%  |  BOLTON SENTENCED: 6 MONTHS"
 f_tk = F(F_COND_B, 11.5)
 tsz2 = 11.5
 while tracked_w(ticker, F(F_COND_B, int(tsz2)), .8) > CW and tsz2 > 8:
@@ -768,12 +768,17 @@ for li in range(3):
 y += LEAD_H + 8
 print("grid starts:", y)
 
-# ---- grid: 5 columns x 2 rows, scenes 74 px
+# ---- grid: 5 columns x 2 rows, scenes 60 px
+# Line spacing follows the fonts' real line heights (PIL getmetrics):
+# head Noto Serif Condensed Bold 13pt = 14+4 = 18px -> 19px spacing;
+# deck Liberation Sans 7.8pt = 8+2 = 10px -> 10.5px spacing.
+# v1 used 14.6px head spacing against a 21px line height, which is
+# why headline descenders struck through the deck lines (scenes 5/6).
 GRID_W = (CW - 4 * 8) / 5
 GRID_H = 152
-GRID_SCENE = 74
+GRID_SCENE = 60
 f_gkick = F(F_SANS_B, 7.5)
-f_ghead = F(F_SERIF_CB, 14.5)
+f_ghead = F(F_SERIF_CB, 13)
 f_gbody = F(F_SANS, 7.8)
 for gi in range(10):
     st = PAGE[gi + 3]
@@ -793,10 +798,11 @@ for gi in range(10):
         print(f"grid {st['n']} LINE OVERFLOW: head {len(hl)} lines, deck {len(dl)} lines")
     for ln in hl[:2]:
         dr.text((gx + 7, ty), ln, font=f_ghead, fill=INK)
-        ty += 14.6
+        ty += 19
+    ty += 2
     for ln in dl[:2]:
         dr.text((gx + 7, ty), ln, font=f_gbody, fill=INK2)
-        ty += 9.0
+        ty += 10.5
     src_chip_row(gx + 7, gx + GRID_W - 5, gy + GRID_H - 16, st["srcs"], st["chip"], st["chipcol"])
     print(f"grid {st['n']} text ends {ty:.0f} of {gy + GRID_H - 18}")
 y += 2 * GRID_H + 8 + 6
@@ -809,7 +815,7 @@ tracked_r(MX + 300, BZ, "PINS 1–13", F(F_SANS_B, 8.5), GREY, 1.0)
 mapbox = draw_map(MX, BZ + 14, 300, 104)
 for num, (lon, lat, dx, dy) in PINS.items():
     map_pin(mapbox, num, lon, lat, dx, dy)
-dr.text((MX, BZ + 122), "Pins = stories 1–13 · 3/12 share Washington; 5/11 the two Koreas (nudged).",
+dr.text((MX, BZ + 122), "Pins = stories 1–13 · nudged: 3/12 DC, 5/11 Koreas, 4/7 Hormuz-Riyadh, 13 Geneva.",
         font=F(F_SANS, 7.5), fill=INK2)
 
 AX = MX + 316
