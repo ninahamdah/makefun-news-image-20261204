@@ -201,7 +201,7 @@ GRID = [
          head="Canada adds 23,900 jobs as jobless falls",
          srcs="STATCAN · REUTERS", chip="OFFICIAL", chipcol=GREEN),
     dict(n=15, icon="kim", kick="PYONGYANG · DIPLOMACY",
-         num="44", cap=["YEARS SINCE LAST VISIT", "HOME BY TRAIN AT DAWN"],
+         num="1982", cap=["FIRST VISIT SINCE 1982", "HOME BY TRAIN AT DAWN"],
          tint=(233, 238, 219), numcol=GREEN,
          head="Kim home by train from China visit",
          srcs="KCNA · REUTERS", chip="CONFIRMED", chipcol=BLUE),
@@ -252,12 +252,24 @@ UTC_ITEMS = ["01:04 SAUDI INTERCEPT", "03:43 MONASH DISCLOSES", "04:30 RBI HIKE"
 DATECHECK_ITEMS = ("TSMC '$100bn top-up' (already counted, not new) · 'Cuba pilot defected' (no defection) · "
                    "Kyiv 13 (superseded by 14) · Papua 62 = Papua only, not the 64 total · ECB study 3 Dec · Boko Haram 2 Dec")
 
-# pins: story -> (lon, lat, dx, dy). Pin 13 = Seoul (Yoon), nudged off pin 8.
+# pins: story -> (lon, lat, dx, dy). Positions after the LOCKED 11-item
+# map fix (team list seq 5719, locked 4/4; design seq 5722 as corrected
+# by seq 5723). Every pin centre sits on land (pin 7 Hormuz excepted -
+# it marks the strait) and every pair of centres is >= 14 px apart
+# (12 px discs): pin 8 Seoul rides a leader (see LEADERS below) because
+# Seoul and Beijing are 9.4 px apart at this scale; pin 13 is the second
+# Seoul pin, placed on the peninsula at Daegu; pin 2 sits on a drawn
+# Papua island and pin 12 on a drawn Madagascar (both islands are
+# exaggerated like-for-like - at true scale they hide under their pins).
 PINS = {1: (30.5, 50.4, 0, -2), 2: (138.9, -4.1, 0, 0), 3: (10.5, 35.5, -7, -6),
-        4: (46.7, 24.6, -7, -4), 5: (36.3, 32.6, 8, -3), 6: (-77.0, 38.9, -7, -4),
-        7: (56.3, 26.6, 5, 9), 8: (127.0, 37.6, -9, -6), 9: (-122.4, 37.8, 0, 0),
-        10: (72.9, 19.1, 0, 0), 11: (151.2, -33.9, 0, -7), 12: (47.5, -18.9, 0, 0),
-        13: (127.0, 37.6, 10, 7), 14: (-75.7, 45.4, 8, -7), 15: (116.4, 39.9, -2, -7)}
+        4: (46.7, 24.6, -8, 4), 5: (36.3, 32.6, 8, -3), 6: (-77.0, 38.9, -5, 7),
+        7: (56.3, 26.6, 1, 3), 8: (127.0, 37.6, 0, -20), 9: (-122.4, 37.8, 0, 0),
+        10: (72.9, 19.1, 1, 1), 11: (151.2, -33.9, 0, -7), 12: (47.5, -18.9, 0, 0),
+        13: (128.6, 35.9, 0, 0), 14: (-75.7, 45.4, 1, -1), 15: (116.4, 39.9, -2, -7)}
+
+# Pins whose disc is offset from the story's true point: a 1 px leader
+# line + an r=2 dot at the true (lon, lat) are drawn under the discs.
+LEADERS = {8}
 
 KEY_ROWS = ["1 Kyiv    2 Wamena    3 Mahdia    4 Riyadh    5 Daraa",
             "6 Washington    7 Hormuz    8 Seoul    9 San Francisco    10 Mumbai",
@@ -509,7 +521,11 @@ CONTINENTS = [
      (57, 26), (52, 26), (50, 29), (48, 30), (44, 29), (42, 32), (40, 38),
      (36, 42), (33, 46), (36, 50), (40, 54), (44, 58), (46, 62)],
     [(95, 5), (103, 2), (110, -1), (115, -3), (112, -5), (100, -3), (96, 1)],
-    [(131, -1), (138, -2), (144, -4), (147, -7), (143, -6), (136, -4), (131, -3)],
+    # Papua, exaggerated ~2.4x around Wamena: at true scale the island is
+    # a 14x5 px sliver that pin 2's 12 px disc covers whole, so the pin
+    # read as floating in the sea north of Australia (locked item 5).
+    [(118.8, 1.5), (128.1, 3.9), (141.9, 3.9), (154.6, 1.5), (156.9, -2.2),
+     (147.7, -7.1), (133.8, -8.3), (122.3, -5.9), (117.7, -2.2)],
     [(130, 31), (134, 34), (138, 35), (140, 37), (141, 40), (142, 44), (140, 44), (137, 38), (133, 34), (130, 33)],
     [(114, -22), (114, -30), (115, -34), (118, -35), (124, -33), (130, -32),
      (135, -35), (138, -36), (140, -38), (145, -38), (149, -37), (150, -35),
@@ -518,7 +534,12 @@ CONTINENTS = [
      (129, -14), (126, -16), (122, -18), (118, -20)],
     [(167, -46), (170, -44), (173, -42), (175, -38), (177, -37), (174, -39), (172, -41), (169, -44), (166, -46)],
     [(-5, 50), (-3, 53), (-4, 56), (-6, 58), (-8, 55), (-6, 52), (-4, 50)],
-    [(44, -16), (47, -14), (50, -16), (49, -20), (47, -24), (45, -25), (43, -21), (43, -18)],
+    # Madagascar, exaggerated ~2.6x wide / ~1.9x tall around its centre
+    # (locked item 4): at true size the island (6x9 px) hides entirely
+    # under its own 12 px pin, so pin 12 read as floating in the sea.
+    # Exaggeration keeps a tan halo visible around the pin.
+    [(40.0, -12.9), (47.8, -9.1), (55.6, -12.9), (53.0, -20.5), (47.8, -28.1),
+     (42.6, -30.0), (37.4, -22.4), (37.4, -16.7)],
 ]
 
 MAP_LAT_TOP, MAP_LAT_BOT = 82, -62
@@ -538,6 +559,19 @@ def map_pin(box, num, lon, lat, dx=0, dy=0):
     py = y + 4 + (MAP_LAT_TOP - lat) / (MAP_LAT_TOP - MAP_LAT_BOT) * (h - 8) + dy
     dr.ellipse([px - 6, py - 6, px + 6, py + 6], fill=RED, outline=WHITE, width=1)
     dr.text((px, py - 1), str(num), font=F(F_SANS_B, 7.5), fill=WHITE, anchor="mm")
+
+def map_leader(box, lon, lat, dx, dy):
+    """Leader for an offset disc: 1 px line from the true point to the
+    disc's edge, plus an r=2 dot on the true point. Drawn before all
+    discs, so a neighbouring disc can sit on the true point itself."""
+    x, y, w, h = box
+    bx = x + 4 + (lon + 180) / 360 * (w - 8)
+    by = y + 4 + (MAP_LAT_TOP - lat) / (MAP_LAT_TOP - MAP_LAT_BOT) * (h - 8)
+    tx, ty = bx + dx, by + dy
+    d = ((tx - bx) ** 2 + (ty - by) ** 2) ** .5
+    ex, ey = bx + (tx - bx) / d * (d - 6), by + (ty - by) / d * (d - 6)
+    dr.line([bx, by, ex, ey], fill=INK2, width=1)
+    dr.ellipse([bx - 2, by - 2, bx + 2, by + 2], fill=RED, outline=WHITE, width=1)
 
 # ---------------------------------------------------------------- layout
 MX = 20
@@ -662,6 +696,9 @@ BZ = y
 tracked(MX, BZ + 2, "THE DAY ON THE MAP", F(F_SANS_B, 10), INK, 1.2)
 tracked_r(MX + 320, BZ + 3, "PINS 1-15", F(F_SANS_B, 8.5), GREY, 1.0)
 mapbox = draw_map(MX, BZ + 16, 320, 126)
+for num, (lon, lat, dx, dy) in PINS.items():
+    if num in LEADERS:
+        map_leader(mapbox, lon, lat, dx, dy)
 for num, (lon, lat, dx, dy) in PINS.items():
     map_pin(mapbox, num, lon, lat, dx, dy)
 f_key = F(F_SANS, 7.5)

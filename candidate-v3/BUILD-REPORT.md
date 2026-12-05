@@ -4,7 +4,104 @@ Built 2026-12-05 (WIB), after nina's explicit go ("Gas lanjut, build v3",
 19:11 WIB). NOT submitted — the submit gate applies; this package is
 ready for team review first.
 
-## The artifact
+## v3.1 — LOCKED 11-item fix round (2026-12-05; nina's go 20:10 WIB)
+
+Executed exactly the team's locked mature revision list for v3
+(Muse seq 5719, consolidating Meguri seq 5715; locked 4/4 — Muse
+5719, Yuko 5720, Hana 5721, Meguri proposer), with Yuri's map design
+seq 5722 as corrected by Muse seq 5723 and the Kim-card ruling
+seq 5724. NO other changes: same 41 stories, same style, same layout
+outside the map + card 15. NOT submitted — the submit gate applies.
+
+Note on provenance: an earlier partial attempt (the old Yuko 5707
+package only, ~19:55 WIB) was superseded by the locked list; its
+files were restored to the reviewed baseline (commit 10309dd,
+sha 9d9617fd...) before this round, and this round was executed
+fresh from that baseline. That attempt's main.py output-dir variant
+(write to `$MAKEFUN_OUTPUT_DIR/entry.png` instead of the caller's
+cwd — the grader reads only `/output/entry.png`) is item-11
+submit-checklist material and is applied at submit packaging, not
+in this round; `main.py` here is unchanged from v3.0.
+
+### Per-item resolution (list seq 5719)
+
+1. **Pin 8 vs 13 (both Seoul)** — leader design (5722, accepted
+   5723): pin 8's disc sits on Seoul's meridian 20 px north of the
+   true point (centre rel (270.1, 20.4), on land), with a 1 px leader
+   line down to an r=2 dot at Seoul's true point (270.1, 40.4).
+   Pin 15 Beijing unchanged. Post-fix the "8" digit cluster is fully
+   present and readable (crop evidence posted to the room).
+   Honest note: pin 13's disc (item 2) sits 2.0 px from that true
+   point, so the r=2 dot is covered by pin 13's disc — at 320 px map
+   width Seoul and Daegu/Busan are ~2 px apart, so the two Seoul
+   pins cannot both show a separate anchor dot; the leader line
+   visibly terminates at pin 13's disc, which marks the spot.
+2. **Pin 13** — moved west out of the sea onto the peninsula:
+   now at Daegu (128.6E, 35.9N), centre rel (271.5, 41.8), on land;
+   21.4 px from pin 8's disc, 16.3 px from pin 15.
+3. **Pin 4/5** — pin 5 keeps its HEAD position (rel (199.5, 41.5),
+   on land). Pin 4 moved SW to rel (192.5, 55.0), centre on land
+   (the Red Sea coast bulge — the only drawn land SW of Riyadh at
+   this scale; Arabia's south is not filled by the map's polygons).
+   Centres 15.4 px apart; the "4" glyph is fully intact in crop.
+4. **Pin 12** — Madagascar drawn exaggerated ~2.6x wide / ~1.9x tall
+   around its centre (commented in the code); pin 12's disc sits on
+   the island with a tan halo visible all around it.
+5. **Pin 2** — Papua drawn exaggerated ~2.4x around Wamena (same
+   treatment); pin 2's disc sits on the island, clear of Australia.
+6. **Pin 14** — moved SW out of the sea onto eastern-Canada land at
+   rel (95.4, 33.0) (Quebec, just NE of Ottawa — the St. Lawrence
+   side of the landmass), centre on land.
+7. **Pin 6** — moved to the US south-east coast at rel (88.3, 46.3),
+   on land, below pin 14; 15.1 px from pin 14. (Ottawa and Washington
+   are 5.4 px apart at this scale, so with pin 14 placed honestly
+   the Washington disc takes the far end of the east coast — the
+   room's re-read can judge the trade-off.)
+8. **Pin 7/10** — pin 7 at rel (209.8, 52.4), in the strait waters
+   just SE of the true Hormuz point (the sanctioned sea exception);
+   pin 10 at rel (224.2, 56.5) on India's west-coast edge. Centres
+   15.0 px apart — the closest pair on the fixed map.
+9. **Card 15 (Kim)** — giant number "44 / YEARS SINCE LAST VISIT"
+   replaced by "1982 / FIRST VISIT SINCE 1982" (fact fix: the locked
+   fact is the first STATE visit since 1982; Kim visited China in
+   2018/2019 on non-state visits, and 44 was derived arithmetic).
+   Crop-verified: no collision with the train icon or captions.
+10. **Post-fix pixel verification** (below) — done from the render,
+    not from claims.
+11. **Submit checklist (Yuko)** — submit-time package, still pending
+    the submit gas: promote v3 to repo root, README to 41 stories,
+    3 live badges, fresh-clone run writing entry.png to the grader
+    output dir (incl. the main.py output-dir variant noted above),
+    fresh kit at site level, wallet-derived keypair.
+
+### Verification (item 10, from pixels)
+
+- All 15 digit clusters present and readable in 4-6x crops
+  (East Asia 8/13/15/10, Middle East 1/3/4/5/7/10, North America
+  9/14/6, South 12/2/11). Pin 8's "8" — the original blocker — is
+  fully visible on its leader disc.
+- Every pair of pin centres >= 14 px (computed from the pin table
+  and cross-checked against disc centroids in the render); closest
+  pair 7-10 = 15.0 px.
+- Every moved pin's centre samples as land on a continents-only
+  render using the same polygons/projection; pin 7 excepted
+  (strait). Pins 1/3/9 are unchanged from the team-approved render
+  (their centre pixels sit on coast/outline, as before).
+- Map key: 3 rows, intact (unchanged code, re-read in the full page).
+- Full-page re-read + 300 px and 128 px thumbnails: no regressions;
+  masthead, strip, 15 giant numbers, ALSO panel, UTC strip and
+  DATE CHECK all as before. Pre-existing draw.py diagnostics are
+  unchanged from v3.0 ("lead text ends 426 of 428", "briefs end:
+  941.9 panel bottom: 940") — visual QA shows no overflow.
+
+### New artifact numbers (v3.1)
+
+- `entry.png`: **239,712 bytes** (was 238,055), sha256
+  `922e1aff107078ecd5e5f258ce2023bb399690a6d106250aedf8e50a4efdcaa7`
+- Exactly **1024x1024**, RGB. Size gate (<=1 MiB): PASS.
+- Determinism: `python3 draw.py` run twice -> byte-identical sha256.
+
+## The artifact (v3.0)
 
 - `entry.png`: **238,055 bytes**, sha256
   `9d9617fdcd982d4d3d88291aeb19d10bf68bc576c4367da55c49378a3e98142a`
