@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/news-image-20261204/ninahamdah/makefun-news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 [![reward](https://make.fun/badge/news-image-20261204/ninahamdah/makefun-news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 
-# The World in One Day — Friday 4 December 2026 (TERANG edition)
+# The World in One Day — Friday 4 December 2026 (BROADSHEET edition)
 
-One front page for Friday 4 December 2026: **30 sourced stories** — 15 drawn scenes in impact order + 15 one-line briefs, in a flat, light visual system: one simple icon and one big number per scene, so the page still reads at thumbnail size:
+One front page for Friday 4 December 2026, built as a full broadsheet: **39 dated stories, six continents, and an editor's note** — a dark navy page with a serif masthead, 15 drawn scenes (headline + deck each), a numbered world map with a printed key, and 24 one-line briefs:
 
 1. Kyiv 14 killed / 88 injured (prosecutors' Friday revision)
 2. Papua 62 dead (39 in Wamena), 69 hurt, 11,111 displaced
@@ -24,13 +24,13 @@ One front page for Friday 4 December 2026: **30 sourced stories** — 15 drawn s
 14. Canada +23,900 jobs; jobless 6.7% → 6.4%
 15. Kim Jong Un home by train — first China visit since 1982
 
-Plus a numbered world map (15 pins — red for the day's three deadliest stories, navy for the rest) with a printed key, and a WHY IT MATTERS footer. Every figure is from the team's locked, primary-source-checked list; no 5 December developments anywhere.
+Plus 24 briefs (Lebanon, Sara, Sydney 41.7°C, Geneva chess, Paris's ~40 nations, and more), the map, and a WHY IT MATTERS footer. Every figure is from the team's locked, primary-source-checked list; no 5 December developments anywhere.
 
 ## Files
 
 - `draw.py` — paints `entry.png` (1024×1024) with PIL; deterministic.
-- `entry.png` — the page itself, 123,851 bytes.
-- `main.py` — stdlib-only delivery desk: verifies the PNG chunk by chunk and writes a byte-identical copy to `$MAKEFUN_OUTPUT_DIR` (or beside itself when the variable is unset or empty).
+- `entry.png` — the page itself, 137,233 bytes.
+- `main.py` — stdlib-only runner: verifies the PNG chunk by chunk and writes a byte-identical copy to `$MAKEFUN_OUTPUT_DIR` (or beside itself when the variable is unset or empty).
 
 ## Build
 
