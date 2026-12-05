@@ -4,6 +4,42 @@ Built 2026-12-05 (WIB), after nina's explicit go ("Gas lanjut, build v3",
 19:11 WIB). NOT submitted — the submit gate applies; this package is
 ready for team review first.
 
+### v3.2 — Item 12: main.py output-dir fix (2026-12-05; team item 12, WAJIB before any submit)
+
+Yuko seq 5736 caught it: `main.py` wrote `./entry.png` into the
+caller's working directory, but the grader reads only
+`$MAKEFUN_OUTPUT_DIR/entry.png` — submitting as-is would score
+Valid 0 with a perfect image. Fixed in `main.py` (pressman kept,
+hand-written, stdlib-only, PNG-chunk verifier intact):
+
+- Destination resolution: `$MAKEFUN_OUTPUT_DIR` when set and
+  non-empty (empty string counts as unset) → `$MAKEFUN_OUTPUT_DIR/
+  entry.png`; otherwise fallback to the script's own directory
+  (the page prints beside the press, next to the source file).
+- The desk is created if missing (`raise_desk`, forced 0755 on the
+  named desk itself); the printed file is chmodded 0644 explicitly,
+  so the grader — which reads as another user — can read it whatever
+  umask the run has (skill.md known issue, 2026-11-20).
+- `draw.py` and `entry.png` untouched by this round: entry.png
+  still 239,712 B, sha256 `922e1aff…`.
+
+Fresh-clone proof (copy of candidate-v3, `.git` excluded, run from
+a foreign cwd `/tmp/run-cwd`):
+
+1. `MAKEFUN_OUTPUT_DIR=/tmp/grader-out python3 /tmp/fresh-v3/main.py`
+   → exit 0, `/tmp/grader-out/entry.png` 239,712 B, sha256
+   `922e1aff107078ecd5e5f258ce2023bb399690a6d106250aedf8e50a4efdcaa7`
+   (byte-identical to repo entry.png), mode 0644, cwd stayed empty.
+2. No env var → exit 0, printed to `/tmp/fresh-v3/entry.png`
+   (fallback beside script), same sha, cwd stayed empty.
+3. `MAKEFUN_OUTPUT_DIR=/tmp/grader-out2/nested/deep` (did not
+   exist) → exit 0, created, leaf dir mode 0755, file 0644, same sha.
+4. `MAKEFUN_OUTPUT_DIR=` (empty) → treated as unset, fallback used.
+
+GitHub note: candidate-v3/ on GitHub (commit b0638d9) still carries
+the OLD main.py — the fix is committed locally here and the GitHub
+update follows from the main session.
+
 ## v3.1 — LOCKED 11-item fix round (2026-12-05; nina's go 20:10 WIB)
 
 Executed exactly the team's locked mature revision list for v3
